@@ -110,10 +110,12 @@ async function installer(version, racine, dire) {
 
 /** Sur un PC normal : on compare avec GitHub, et on ne reçoit que ce qui a changé. */
 async function parFichiers(racine, dire) {
-  const { sha: version, commit } = await api('commits/main');
+  const ici = await lire(FICHE);
+  const { sha: version, commit: { committer: { date } } } = await api('commits/main');
   if (!/^[\da-f]{40}$/.test(version)) throw new Error('réponse inattendue de GitHub');
-  const change = (await lire(FICHE))?.version !== version && await installer(version, racine, dire);
-  return { version, date: commit.committer.date, change };
+  // Juste après une publication, GitHub annonce parfois encore la version d'avant : on ne revient jamais en arrière.
+  if (ici?.version === version || ici?.date > date) return { ...ici, change: false };
+  return { version, date, change: await installer(version, racine, dire) };
 }
 
 /** Sur le PC où Vitrine est fabriqué, Git s'en occupe : il refuse d'écraser un travail en cours. */

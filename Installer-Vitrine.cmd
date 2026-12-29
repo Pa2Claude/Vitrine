@@ -19,9 +19,9 @@ if not exist "%DOSSIER%" mkdir "%DOSSIER%"
 "%OUTILS%\tar.exe" -xf "%ZIP%" -C "%DOSSIER%" --strip-components=1 || goto :rate
 del "%ZIP%"
 cd /d "%DOSSIER%" || goto :rate
-rem Vitrine compare alors tous ses fichiers avec ceux de GitHub, et retire ceux qui ne servent plus.
+rem A la prochaine ouverture, Vitrine comparera tous ses fichiers avec ceux de GitHub, et retirera ceux qui ne servent plus.
 if exist donnees\miseajour.json del donnees\miseajour.json
-"%DOSSIER%\Ouvrir Vitrine.cmd" --icone
+"%DOSSIER%\Ouvrir Vitrine.cmd" --neuf
 
 :ancien
 echo   Il faut Windows 10 ou 11, avec les mises a jour de Windows.

@@ -41,12 +41,12 @@ const range = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < 
 
 const numero = texte => createHash('sha1').update(`blob ${Buffer.byteLength(texte)}\0${texte}`).digest('hex');
 /** `fichiers` : ce qui est publié. `servir` peut remplacer le contenu envoyé pour un fichier. */
-function publier(fichiers, { version = 'a'.repeat(40), servir = {}, liste = [] } = {}) {
+function publier(fichiers, { version = 'a'.repeat(40), date = '2026-12-29T12:00:00Z', servir = {}, liste = [] } = {}) {
   const demandes = [];
   globalThis.fetch = async adresse => {
     demandes.push(adresse);
     const { host, pathname, search } = new URL(adresse);
-    if (host === 'api.github.com' && pathname === '/repos/Pa2Claude/Vitrine/commits/main') return json({ sha: version, commit: { committer: { date: '2026-12-29T12:00:00Z' } } });
+    if (host === 'api.github.com' && pathname === '/repos/Pa2Claude/Vitrine/commits/main') return json({ sha: version, commit: { committer: { date } } });
     if (host === 'api.github.com' && pathname + search === `/repos/Pa2Claude/Vitrine/git/trees/${version}?recursive=1`) {
       return json({ truncated: false, tree: [...Object.entries(fichiers).map(([nom, texte]) => ({ path: nom, type: 'blob', mode: '100644', sha: numero(texte), size: Buffer.byteLength(texte) })), ...liste] });
     }
@@ -67,6 +67,11 @@ test('Seuls les fichiers qui ont changé arrivent, et tes affaires ne bougent pa
 
   const ensuite = publier(NOUVEAUX);
   assert.deepEqual([(await lancer()).change, ensuite.length], [false, 1], 'la même version ne se télécharge pas deux fois');
+
+  publier(COMMUNS, { version: 'b'.repeat(40), date: '2026-12-29T11:59:59Z' });
+  assert.equal((await lancer()).change, false, 'GitHub annonce encore la version d’avant : on ne revient pas en arrière');
+  publier(COMMUNS, { version: 'c'.repeat(40), date: '2026-12-29T12:00:01Z' });
+  assert.equal((await lancer()).change, true, 'une version plus récente arrive, même si elle retire quelque chose');
 });
 
 test('Sans Internet, si GitHub est en panne ou si un fichier arrive abîmé, rien ne change', async () => {

@@ -13,9 +13,9 @@ if errorlevel 1 goto :sans_node
 set "NODE=node\node.exe"
 
 :pret
-if /i "%~1"=="--icone" "%NODE%" -e "import('./serveur/lib/raccourci.js').then(r => r.creer()).catch(e => console.log('  ' + e.message))"
+if /i "%~1"=="--neuf" "%NODE%" -e "import('./serveur/lib/raccourci.js').then(r => r.creer()).catch(e => console.log('  ' + e.message))"
 rem Tout tient sur une ligne : la mise a jour peut remplacer ce fichier pendant qu'il sert.
-"%NODE%" --use-system-ca serveur\miseajour.js & "%NODE%" --use-system-ca serveur\serveur.js --ouvrir || (del donnees\miseajour.json 2>nul & pause) & exit /b
+"%NODE%" --use-system-ca serveur\miseajour.js "%~1" & "%NODE%" --use-system-ca serveur\serveur.js --ouvrir || (del donnees\miseajour.json 2>nul & echo. & echo   Vitrine n'a pas pu s'ouvrir. Double-clique de nouveau sur l'icone : ses fichiers seront verifies. & echo. & pause) & exit /b
 
 :incomplet
 echo.
