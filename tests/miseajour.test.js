@@ -48,7 +48,7 @@ function publier(fichiers, { version = 'a'.repeat(40), servir = {}, liste = [] }
     const { host, pathname, search } = new URL(adresse);
     if (host === 'api.github.com' && pathname === '/repos/Pa2Claude/Vitrine/commits/main') return json({ sha: version, commit: { committer: { date: '2026-12-29T12:00:00Z' } } });
     if (host === 'api.github.com' && pathname + search === `/repos/Pa2Claude/Vitrine/git/trees/${version}?recursive=1`) {
-      return json({ truncated: false, tree: [...Object.entries(fichiers).map(([nom, texte]) => ({ path: nom, type: 'blob', mode: '100644', sha: numero(texte) })), ...liste] });
+      return json({ truncated: false, tree: [...Object.entries(fichiers).map(([nom, texte]) => ({ path: nom, type: 'blob', mode: '100644', sha: numero(texte), size: Buffer.byteLength(texte) })), ...liste] });
     }
     const nom = host === 'raw.githubusercontent.com' && decodeURIComponent(pathname.replace(`/Pa2Claude/Vitrine/${version}/`, ''));
     return nom in fichiers ? new Response(servir[nom] ?? fichiers[nom]) : new Response('', { status: 404 });

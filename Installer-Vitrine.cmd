@@ -2,6 +2,7 @@
 title Vitrine
 setlocal
 rem Installe Vitrine pour toi seul, sans droits administrateur, puis l'ouvre.
+rem Si Vitrine est deja la, ses fichiers sont remis a neuf et tes donnees restent.
 rem Page du projet : https://github.com/Pa2Claude/Vitrine
 set "DOSSIER=%USERPROFILE%\Vitrine"
 set "OUTILS=%SystemRoot%\System32"
@@ -9,7 +10,6 @@ set "ZIP=%TEMP%\vitrine-%RANDOM%%RANDOM%.zip"
 echo.
 echo   VITRINE
 echo.
-if exist "%DOSSIER%\serveur\serveur.js" goto :ouvrir
 if not exist "%OUTILS%\curl.exe" goto :ancien
 if not exist "%OUTILS%\tar.exe" goto :ancien
 echo   Je telecharge Vitrine dans "%DOSSIER%"
@@ -18,11 +18,8 @@ echo.
 if not exist "%DOSSIER%" mkdir "%DOSSIER%"
 "%OUTILS%\tar.exe" -xf "%ZIP%" -C "%DOSSIER%" --strip-components=1 || goto :rate
 del "%ZIP%"
-
-:ouvrir
-if not exist "%DOSSIER%\Ouvrir Vitrine.cmd" goto :rate
-cd /d "%DOSSIER%"
-rem Vitrine compare alors tous ses fichiers avec ceux de GitHub, et remplace ce qui manque ou s'est abime.
+cd /d "%DOSSIER%" || goto :rate
+rem Vitrine compare alors tous ses fichiers avec ceux de GitHub, et retire ceux qui ne servent plus.
 if exist donnees\miseajour.json del donnees\miseajour.json
 "%DOSSIER%\Ouvrir Vitrine.cmd" --icone
 

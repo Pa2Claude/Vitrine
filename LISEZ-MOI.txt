@@ -49,6 +49,10 @@ Tes données
   seulement sur ce PC. Les mises à jour n'y touchent pas.
   Garde ce dossier si tu déplaces Vitrine.
 
+Si Vitrine ne s'ouvre plus
+  Relance l'installateur de github.com/Pa2Claude/Vitrine : il remet tous
+  les fichiers à neuf, sans toucher à tes données.
+
 Si une boutique ne s'affiche pas
   Réessaie un peu plus tard : les sites que Vitrine lit changent
   ou tombent parfois en panne.

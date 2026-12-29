@@ -48,7 +48,7 @@ async function recevoir(fichiers, version, dossier) {
   const suivant = async () => {
     for (let f = reste.shift(); f; f = reste.shift()) {
       const adresse = `https://raw.githubusercontent.com/${DEPOT}/${version}/${f.path.split('/').map(encodeURIComponent).join('/')}`;
-      const contenu = await demander(adresse, 10_000 + (f.size ?? 0) / 100); // de quoi finir même avec une connexion lente
+      const contenu = await demander(adresse, 10_000 + Math.ceil((f.size ?? 0) / 100)); // de quoi finir même avec une connexion lente
       if (numero(contenu) !== f.sha) throw new Error(`${f.path} est mal arrivé`);
       const cible = path.join(dossier, f.path);
       await mkdir(path.dirname(cible), { recursive: true });

@@ -65,6 +65,8 @@ Pour ouvrir Vitrine ensuite, double-clique sur l'icône. Une fenêtre noire rest
 
 Il n'y a rien à faire. Chaque fois que tu l'ouvres, Vitrine regarde si cette page a une version plus récente et prend seulement ce qui a changé. Sans Internet, ou si un fichier arrive mal, la version déjà installée s'ouvre.
 
+Si un jour Vitrine ne s'ouvre plus, relance l'installateur : il remet tous les fichiers à neuf, sans toucher à tes données.
+
 ## Sur plusieurs PC
 
 Installe Vitrine sur chaque PC : ils auront tous la dernière version.
