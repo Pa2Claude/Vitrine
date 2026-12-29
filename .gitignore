@@ -1,0 +1,9 @@
+# Les données personnelles restent sur chaque PC : elles ne doivent jamais arriver ici.
+/donnees/
+vitrine-mes-donnees*.json
+
+# Ce que chaque PC prépare pour lui-même.
+/node/
+/node_modules/
+/mise-a-jour/
+/.claude/

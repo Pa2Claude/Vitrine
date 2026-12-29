@@ -1,0 +1,14 @@
+{
+  "name": "vitrine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voir les articles d'un vendeur Weidian ou Taobao, avec les prix en euros.",
+  "type": "module",
+  "scripts": {
+    "start": "node serveur/serveur.js --ouvrir",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,10 @@
+# Chaque fichier est gardé octet pour octet : la mise à jour compare leurs empreintes.
+* -text
+
+# Ce qui ne sert pas pour utiliser Vitrine n'est pas dans le fichier que l'installateur télécharge.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/README.md export-ignore
+/Installer-Vitrine.cmd export-ignore
+/images export-ignore
+/tests export-ignore

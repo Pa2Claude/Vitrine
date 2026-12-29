@@ -1,0 +1,54 @@
+VITRINE
+=======
+
+Pour ouvrir le site
+  Double-clique sur l'icône "Vitrine" du Bureau, ou sur "Ouvrir Vitrine"
+  dans ce dossier. Le site s'ouvre dans ton navigateur.
+  Une fenêtre noire reste ouverte : c'est elle qui fait marcher le site.
+  Tu peux la réduire. Ferme-la quand tu as fini.
+
+Pour voir les articles d'un vendeur
+  Colle un lien (Weidian, Taobao, 1688, Yupoo, Kakobuy...) ou tape son nom.
+  Si personne ne porte exactement ce nom, le site propose les noms proches.
+  Dans une boutique, "Filtres" sert à choisir la marque, le prix ou le rayon.
+
+Si le nom est en chinois : la capture d'écran
+  Clique sur "Capture" et choisis une capture où on voit le nom.
+  Sur PC, tu peux aussi faire Windows + Maj + S, puis Ctrl + V sur le site.
+  Le site écrit le nom, tu peux le copier, et il cherche la boutique.
+  S'il s'est trompé, clique sur "Corriger" ou touche le bon nom sur l'image.
+  Garde aussi quelques articles du vendeur sur l'image : ils aident à le trouver.
+  L'image reste sur ton PC. Seuls le nom et les titres d'articles servent
+  à chercher la boutique.
+
+Favoris et wishlist
+  Dans une boutique : "Mettre en favori" garde le vendeur dans tes favoris.
+  Sur un article : l'étoile l'ajoute à ta wishlist. Tu peux lui donner
+  des étoiles, écrire une note et voir si son prix a baissé.
+
+Pour acheter avec Kakobuy
+  Clique sur un bouton Kakobuy : le lien de l'article est copié et Kakobuy s'ouvre.
+  Dans Kakobuy, clique dans la recherche, puis appuie sur Ctrl + V.
+
+Dans "Réglages"
+  Clair ou sombre et la couleur, l'icône sur le Bureau, l'accès depuis ton iPhone,
+  le bouton pour ton navigateur, et "Revenir en arrière" si tu as effacé
+  quelque chose par erreur.
+
+Les mises à jour
+  Il n'y a rien à faire. Chaque fois que tu l'ouvres, Vitrine prend la dernière
+  version sur Internet. Sans Internet, la version de ce PC s'ouvre.
+
+Sur un autre PC
+  Va sur github.com/Pa2Claude/Vitrine et suis les étapes de "Installer".
+  Pour y emporter tes vendeurs, tes favoris et ta wishlist : "Réglages",
+  puis "Sur tes autres PC".
+
+Tes données
+  Tes vendeurs, tes favoris et ta wishlist sont dans le dossier "donnees",
+  seulement sur ce PC. Les mises à jour n'y touchent pas.
+  Garde ce dossier si tu déplaces Vitrine.
+
+Si une boutique ne s'affiche pas
+  Réessaie un peu plus tard : les sites que Vitrine lit changent
+  ou tombent parfois en panne.

@@ -1,0 +1,17 @@
+D'où viennent les fichiers de ce dossier
+========================================
+
+Ils servent à lire le nom des vendeurs sur les captures d'écran.
+Tout se passe sur ce PC : ils n'utilisent pas Internet.
+
+reperer.onnx      PaddleOCR, modèle PP-OCRv6_small_det_onnx
+                  https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx
+                  version 28fe5895c24fd108c19eb3e8479f4ab385fbfc62
+lire.onnx         PaddleOCR, modèle PP-OCRv6_small_rec_onnx
+caracteres.txt    https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx
+                  version b8f84f0b80c529de40b4fbb3544b84fa7233a513
+                  Licence Apache 2.0 : https://www.apache.org/licenses/LICENSE-2.0
+
+ort.wasm.min.mjs              ONNX Runtime Web 1.31.1, de Microsoft
+ort-wasm-simd-threaded.mjs    https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/
+ort-wasm-simd-threaded.wasm   Licence MIT : https://github.com/microsoft/onnxruntime/blob/main/LICENSE
