@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Pa2Claude/Vitrine/releases/latest/download/Installer-Vitrine.cmd"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_pour_Windows-0b0b0d?style=for-the-badge" alt="Télécharger pour Windows" height="44"></a>
+  <a href="https://github.com/Pa2Claude/Vitrine/releases/latest/download/Installer-Vitrine.cmd"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_pour_Windows-e0244f?style=for-the-badge" alt="Télécharger pour Windows" height="44"></a>
 </p>
 
 <p align="center">
