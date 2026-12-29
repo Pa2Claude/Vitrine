@@ -18,7 +18,8 @@ for /f "tokens=1,2" %%a in ('%OUTILS%\findstr.exe /c:"-%TYPE%.zip" "%TEMPO%\list
 if not defined NOM goto :rate
 "%OUTILS%\curl.exe" -fL --retry 2 --progress-bar -o "%TEMPO%\node.zip" "%SITE%/%NOM%" || goto :rate
 "%OUTILS%\certutil.exe" -hashfile "%TEMPO%\node.zip" SHA256 | "%OUTILS%\findstr.exe" /i /c:"%SOMME%" >nul || goto :rate
-"%OUTILS%\tar.exe" -xf "%TEMPO%\node.zip" -C "%TEMPO%" || goto :rate
+rem Vitrine n'a besoin que du programme lui-meme.
+"%OUTILS%\tar.exe" -xf "%TEMPO%\node.zip" -C "%TEMPO%" "%NOM:~0,-4%/node.exe" "%NOM:~0,-4%/LICENSE" || goto :rate
 if not exist node mkdir node
 copy /y "%TEMPO%\%NOM:~0,-4%\LICENSE" node\LICENSE >nul
 copy /y "%TEMPO%\%NOM:~0,-4%\node.exe" node\node.exe >nul || goto :rate
