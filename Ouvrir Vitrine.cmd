@@ -3,10 +3,11 @@ title Vitrine
 pushd "%~dp0"
 if not exist "serveur\serveur.js" goto :incomplet
 
-rem Vitrine marche avec Node.js : celui du dossier "node" s'il existe, sinon celui du PC.
+rem Vitrine marche avec Node.js : celui du dossier "node" s'il existe, sinon celui du PC s'il est assez recent.
+rem --use-system-ca : comme ton navigateur, il se fie aux certificats de Windows. Certains antivirus y mettent le leur.
 set "NODE=node"
 if exist "node\node.exe" set "NODE=node\node.exe"
-"%NODE%" -e "process.exit(parseInt(process.versions.node) < 20 ? 1 : 0)" >nul 2>nul && goto :pret
+"%NODE%" --use-system-ca -e "0" >nul 2>nul && goto :pret
 call serveur\node.cmd
 if errorlevel 1 goto :sans_node
 set "NODE=node\node.exe"
@@ -14,7 +15,7 @@ set "NODE=node\node.exe"
 :pret
 if /i "%~1"=="--icone" "%NODE%" -e "import('./serveur/lib/raccourci.js').then(r => r.creer()).catch(e => console.log('  ' + e.message))"
 rem Tout tient sur une ligne : la mise a jour peut remplacer ce fichier pendant qu'il sert.
-"%NODE%" serveur\miseajour.js & "%NODE%" serveur\serveur.js --ouvrir || (del donnees\miseajour.json 2>nul & pause) & exit /b
+"%NODE%" --use-system-ca serveur\miseajour.js & "%NODE%" --use-system-ca serveur\serveur.js --ouvrir || (del donnees\miseajour.json 2>nul & pause) & exit /b
 
 :incomplet
 echo.

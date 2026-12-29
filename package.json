@@ -5,10 +5,10 @@
   "description": "Voir les articles d'un vendeur Weidian ou Taobao, avec les prix en euros.",
   "type": "module",
   "scripts": {
-    "start": "node serveur/serveur.js --ouvrir",
+    "start": "node --use-system-ca serveur/serveur.js --ouvrir",
     "test": "node --test tests/*.test.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.15"
   }
 }

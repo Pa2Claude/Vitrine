@@ -85,7 +85,7 @@ Ferme la fenêtre noire, puis supprime le dossier `Vitrine` de ton compte Window
 
 ## Pour les curieux
 
-Vitrine est écrit en JavaScript, sans aucune dépendance à installer. Il faut [Node.js](https://nodejs.org) 20 ou plus récent.
+Vitrine est écrit en JavaScript, sans aucune dépendance à installer. Il faut [Node.js](https://nodejs.org) 22.15 ou plus récent.
 
 ```powershell
 npm start
